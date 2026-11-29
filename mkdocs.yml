@@ -61,6 +61,8 @@ nav:
   - "Proyectos":
       - "Propuestas": Proyectos/Propuesta.md
       - "Proyecto 1": Proyectos/Proyecto1.md
+      - "Proyecto Final": Proyectos/ProyectoFinal.md
+      - "Proyecto Final Carro Miranda": Proyectos/ProyectoFinal.md
   - "Reflexiones":
       - "Vision Mecatronica": Reflexiones/VisionMecatronica.md
       - "Vision Mecatronica Belem": Reflexiones/Belemm.md
