@@ -72,14 +72,16 @@ Las piezas se imprimieron en **PLA** en una **Prusa Core One** y se laminaron co
 
 ### 2.3 Resultados de las pruebas
 
-La regla del proyecto exigía un alcance mínimo de **12 m**. Todas las pruebas superaron esa marca:
+La regla del proyecto exigía un alcance mínimo de **12 m**. Con la misma catapulta se hicieron varios tiros, cada uno con una tensión distinta en las ligas, y todos superaron esa marca:
 
-| Prueba | Alcance | ¿Cumple (>= 12 m)? |
+| Tiro | Alcance | ¿Cumple (>= 12 m)? |
 | :--- | :--- | :--- |
-| Catapulta de un integrante | 18 m | Sí |
-| Mi catapulta | **30 m** | Sí |
+| Tiro con menor tensión | 18 m | Sí |
+| Tiro con mayor tensión | **30 m** | Sí |
 
-Mi catapulta llegó hasta **30 m**, es decir, **2.5 veces** la distancia mínima solicitada ($30 / 12 = 2.5$).
+El mejor tiro llegó hasta **30 m**, es decir, **2.5 veces** la distancia mínima solicitada ($30 / 12 = 2.5$). Esto muestra que el alcance depende directamente de la tensión de las ligas: a más tensión, más energía almacenada y mayor distancia.
+
+El equipo está diseñando otras dos catapultas, que se podrán comparar con esta cuando estén terminadas.
 
 <!-- VIDEO: prueba de lanzamiento -->
 
@@ -122,13 +124,13 @@ Un escaneo de rostro casi nunca sale como una malla cerrada. Quedan huecos en zo
 <!-- IMAGEN: figuras impresas del equipo -->
 ![Figuras impresas del equipo](../imVS/figuras_equipo.jpeg)
 
-**Imagen de las figuras impresas de los 9 integrantes**
+**Figuras impresas del equipo en PLA rojo, de 8 cm como máximo**
 
 ---
 
 ## 4. Conclusiones
 
-* La catapulta cumplió y superó la regla del proyecto: el mínimo era de 12 m y la mía alcanzó **30 m**.
+* La catapulta cumplió y superó la regla del proyecto: el mínimo era de 12 m y el mejor tiro alcanzó **30 m**. Variar la tensión de las ligas cambió el alcance de 18 m a 30 m.
 * Diseñar la catapulta como un ensamble de piezas separadas permitió imprimir cada una en la orientación más conveniente y reemplazar solo la pieza que fallara.
 * La tensión de las ligas deformaba la base impresa. Reforzar la parte frontal con madera y usar relleno giroide al 30 % resolvió el problema, lo que muestra que a veces conviene combinar materiales en vez de depender solo de la impresión.
 * El escaneo 3D es solo el primer paso. La parte que más trabajo lleva es limpiar la malla, cerrar huecos y verificar que sea un sólido imprimible.
