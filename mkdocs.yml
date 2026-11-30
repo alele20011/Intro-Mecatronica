@@ -73,7 +73,8 @@ nav:
       - "Manufactura Aditiva": Oliver/3d.md
       - "Maquinas del IDIT": Oliver/midit.md
       - "CNC Machines": Oliver/CNC.md
-      -  "Molding and Casting": Oliver/molde.md 
+      -  "Molding and Casting": Oliver/molde.md
+      - "Proyecto Final Catapulta": Oliver/ProyectoFinalCatapulta.md
   - "Extra":
      - "Simulador": Extra/demo_pid.html
 
