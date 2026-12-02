@@ -179,6 +179,29 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
   .ap .dot { width:26px; height:26px; margin:-13px 0 0 -13px; }
 }
 @media (prefers-reduced-motion:reduce) { .ap .dot::before,.ap .chev { animation:none; } .ap .mani .w { opacity:1; } }
+
+/* ===== visor 3D ===== */
+.ap .m3d { background:radial-gradient(120% 80% at 50% 0%,#2a2a30 0%,#0b0b0d 65%); color:#f5f5f7; }
+.ap .m3d .eyebrow { color:#2997ff; }
+.ap .m3d .lead { color:#a1a1a6; }
+.ap .m3d .chip { background:#1d1d1f; color:#f5f5f7; }
+.ap .m3d .chip.on { background:#f5f5f7; color:#000; }
+.ap .m3d-stage { position:relative; height:min(70vh,560px); border-radius:26px; overflow:hidden; background:radial-gradient(60% 55% at 50% 45%,#3a3a42 0%,#141417 70%); cursor:grab; touch-action:none; }
+.ap .m3d-stage:active { cursor:grabbing; }
+.ap .m3d-stage canvas { width:100%; height:100%; display:block; }
+.ap .m3d-load { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#a1a1a6; font-size:.95rem; pointer-events:none; transition:opacity .4s; }
+.ap .m3d-load::before { content:""; width:22px; height:22px; margin-right:.7rem; border-radius:50%; border:2px solid #3a3a3c; border-top-color:#2997ff; animation:spin .8s linear infinite; }
+.ap .m3d-load.off { opacity:0; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.ap .m3d-info { position:absolute; left:1.2rem; bottom:1.1rem; font-size:.8rem; color:#a1a1a6; background:rgba(0,0,0,.45); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:.45rem .85rem; border-radius:99px; }
+.ap .m3d-hint { position:absolute; right:1.2rem; bottom:1.1rem; font-size:.8rem; color:#a1a1a6; }
+.ap .m3d-ctl { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
+.ap .m3d-ctl a.chip { text-decoration:none; }
+.ap .swatch { display:flex; gap:.5rem; align-items:center; margin-left:auto; }
+.ap .swatch button { width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; }
+.ap .swatch button.on { border-color:#f5f5f7; }
+.ap .btn.alt { background:#f5f5f7; color:#1d1d1f !important; margin-left:.6rem; }
+@media (max-width:760px) { .ap .swatch { margin-left:0; } .ap .btn.alt { margin-left:0; } }
 </style>
 
 <div class="ap">
@@ -309,6 +332,18 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
 <figure class="tilt"><img src="../../imVS/figuras_equipo.jpeg" alt="Figuras impresas del equipo en PLA rojo"><figcaption>Las figuras del equipo, impresas en PLA rojo, de 8 cm como máximo</figcaption></figure>
 </section>
 
+<section class="m3d rv" id="m3d">
+<div class="eyebrow">Parte 2 · Modelos 3D</div>
+<h2 class="big">Gíralos. <span class="grad">Así quedó el equipo.</span></h2>
+<p class="lead">Los rostros escaneados con su cuerpo 3D, uno por uno o los cuatro juntos. Arrastra para girar y usa la rueda o dos dedos para acercar.</p>
+<div class="chips" id="m3c"></div>
+<div class="m3d-stage" id="m3s"><div class="m3d-load" id="m3l">Cargando modelo</div><span class="m3d-info" id="m3i"></span><span class="m3d-hint">Arrastra · Acerca</span></div>
+<div class="m3d-ctl"><button class="chip" id="m3rot">Pausar giro</button><button class="chip" id="m3reset">Centrar</button><a class="chip" id="m3dl" download>Descargar este modelo</a>
+<div class="swatch" id="m3col"><button style="background:#e8261b" data-c="#e8261b" class="on" aria-label="Rojo PLA"></button><button style="background:#d9d9de" data-c="#d9d9de" aria-label="Gris claro"></button><button style="background:#2997ff" data-c="#2997ff" aria-label="Azul"></button><button style="background:#e3b75b" data-c="#e3b75b" aria-label="Dorado"></button></div></div>
+<p class="note" style="color:#8e8e93">Para que carguen rápido, el visor usa versiones simplificadas de los modelos. Los archivos originales completos se descargan al final de la página.</p>
+</section>
+
+
 <section class="rv">
 <div class="eyebrow">Conclusiones</div>
 <h2 class="big">Lo que nos <span class="grad">llevamos.</span></h2>
@@ -324,8 +359,8 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
 
 <section class="dark cta rv">
 <h2 class="big">Descarga los modelos.</h2>
-<p class="lead" style="margin:0 auto">Archivos STL de las seis piezas de la catapulta.</p>
-<a class="btn" href="../../Archi/Catapulta.zip">Descargar Catapulta.zip</a>
+<p class="lead" style="margin:0 auto">Las seis piezas de la catapulta y las figuras del equipo en STL, en su resolución original.</p>
+<a class="btn" href="../../Archi/Catapulta.zip">Descargar Catapulta.zip</a><a class="btn alt" href="../../Archi/Figuras_equipo.zip">Descargar figuras del equipo</a>
 </section>
 
 </div>
@@ -455,4 +490,58 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
   lb.addEventListener('click',function(){lb.classList.remove('on');});
   addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
 })();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const stage=document.getElementById('m3s'); if(stage){
+const load=document.getElementById('m3l'),info=document.getElementById('m3i'),chips=document.getElementById('m3c'),dl=document.getElementById('m3dl'),rotB=document.getElementById('m3rot');
+const B='../../Archi/figuras/';
+const M=[['ana','Ana'],['diana','Diana'],['francisco','Francisco'],['romina','Romina'],['equipo','Los cuatro juntos']];
+let started=false;
+async function start(){
+  if(started)return; started=true;
+  let THREE,STLLoader,OrbitControls;
+  try{THREE=await import('three');({STLLoader}=await import('three/addons/loaders/STLLoader.js'));({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));}
+  catch(e){load.textContent='No se pudo cargar el visor 3D. Revisa tu conexión.';return;}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping;
+  r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  stage.prepend(r.domElement);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,0.1,100);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x303038,1.6));
+  const key=new THREE.DirectionalLight(0xffffff,2.6); key.position.set(3,5,4); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2}); scene.add(key);
+  const rim=new THREE.DirectionalLight(0x8fb6ff,1.8); rim.position.set(-4,3,-4); scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.35})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+  const mat=new THREE.MeshStandardMaterial({color:0xe8261b,roughness:.5,metalness:.05});
+  const ctl=new OrbitControls(cam,r.domElement); ctl.enableDamping=true; ctl.autoRotate=!reduce; ctl.autoRotateSpeed=1.6; ctl.enablePan=false; ctl.minDistance=1; ctl.maxDistance=8;
+  const loader=new STLLoader(), cache={}; let mesh=null, home=null;
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(stage); size();
+  function frame(g){g.computeBoundingBox();const b=g.boundingBox,s=new THREE.Vector3();b.getSize(s);const k=2/Math.max(s.x,s.y,s.z);
+    g.translate(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);g.scale(k,k,k);g.computeVertexNormals();g.computeBoundingBox();return g;}
+  function place(g){const s=new THREE.Vector3();g.boundingBox.getSize(s);const t=new THREE.Vector3(0,s.y/2,0);
+    const flat=s.y<s.x*.6;const d=flat?Math.max(s.x,s.z)*1.35:Math.max(s.y,s.x*.9)*1.9+.6;home={p:flat?new THREE.Vector3(0,d*.9,d*.75):new THREE.Vector3(d*.55,s.y*.55+d*.18,d),t};cam.position.copy(home.p);ctl.target.copy(t);ctl.update();}
+  async function show(i){
+    chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const [id,name]=M[i]; dl.href=B+id+'.stl'; dl.setAttribute('download',id+'.stl'); load.classList.remove('off'); load.textContent='Cargando '+name;
+    try{ if(!cache[id]){const g=await loader.loadAsync(B+id+'.stl');if(id==='equipo')g.rotateX(-Math.PI/2);cache[id]=frame(g);} }
+    catch(e){load.textContent='No se encontró el modelo de '+name;return;}
+    if(mesh) scene.remove(mesh);
+    mesh=new THREE.Mesh(cache[id],mat); mesh.castShadow=true; scene.add(mesh); place(cache[id]);
+    info.textContent=name+' · '+(cache[id].attributes.position.count/3).toLocaleString('es-MX')+' triángulos'; load.classList.add('off');
+  }
+  M.forEach((m,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=m[1];b.onclick=()=>show(i);chips.appendChild(b);});
+  rotB.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;rotB.textContent=ctl.autoRotate?'Pausar giro':'Girar';};
+  if(reduce) rotB.textContent='Girar';
+  document.getElementById('m3reset').onclick=()=>{if(home){cam.position.copy(home.p);ctl.target.copy(home.t);ctl.update();}};
+  document.querySelectorAll('#m3col button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#m3col button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mat.color.set(b.dataset.c);});
+  let vis=true; new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(stage);
+  r.setAnimationLoop(()=>{if(!vis)return;ctl.update();r.render(scene,cam);});
+  show(0);
+}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();start();}},{rootMargin:'400px'}).observe(stage);
+}
 </script>
