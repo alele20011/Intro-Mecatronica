@@ -1,0 +1,229 @@
+/* Estilos de la pagina del Proyecto Final: Carro Miranda */
+
+.cm-hero {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0 0 2rem 0;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  background: #1b0b0b url("../imVS/carsemi.jpg") center 62% / cover no-repeat;
+  box-shadow: 0 18px 40px rgba(120, 10, 10, .28);
+}
+.cm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 0, 0, .05) 0%, rgba(30, 0, 0, .55) 55%, rgba(25, 0, 0, .92) 100%);
+}
+.cm-hero__texto {
+  position: relative;
+  padding: 2.2rem 2.4rem 2rem;
+  color: #fff;
+}
+.cm-hero__etiqueta {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: #ffcf33;
+  color: #3a0000;
+  padding: .25rem .7rem;
+  border-radius: 99px;
+  margin-bottom: .8rem;
+}
+.md-typeset .cm-hero h1 {
+  color: #fff;
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1.05;
+  margin: 0 0 .5rem 0;
+  letter-spacing: -.02em;
+}
+.cm-hero p {
+  margin: 0;
+  max-width: 36rem;
+  font-size: .95rem;
+  opacity: .92;
+}
+
+/* Numeros grandes */
+.cm-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .7rem;
+  margin: 1.2rem 0 1.4rem;
+}
+.cm-stat {
+  border-radius: 14px;
+  padding: .85rem .8rem;
+  background: var(--md-code-bg-color);
+  border-left: 4px solid #d32f2f;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cm-stat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .12); }
+.cm-stat b {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: #d32f2f;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-bottom: .25rem;
+}
+.cm-stat span { font-size: .66rem; line-height: 1.35; display: block; opacity: .85; }
+
+/* Equipo */
+.cm-equipo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.cm-persona {
+  border-radius: 16px;
+  padding: 1.2rem;
+  background: var(--md-code-bg-color);
+  text-align: center;
+  border-top: 4px solid #d32f2f;
+}
+.cm-persona .cm-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto .6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #fff;
+  background: linear-gradient(135deg, #e53935, #8e0000);
+}
+.cm-persona strong { display: block; font-size: .82rem; }
+.cm-persona em {
+  display: block;
+  font-style: normal;
+  font-size: .68rem;
+  font-weight: 700;
+  color: #d32f2f;
+  margin: .25rem 0 .5rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.cm-persona p { font-size: .7rem; margin: 0; opacity: .9; }
+
+/* Secuencia de una jugada */
+.cm-jugada {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .8rem;
+  margin: 1rem 0 1.5rem;
+}
+.cm-jugada figure { margin: 0; }
+.cm-jugada img { border-radius: 12px; box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
+.cm-jugada figcaption { font-size: .7rem; margin-top: .35rem; }
+.cm-jugada figcaption b { color: #d32f2f; }
+
+/* Videos */
+.cm-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin: 1rem 0 2rem;
+}
+.cm-video {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--md-code-bg-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+}
+.cm-video video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.cm-video div { padding: .7rem .9rem .9rem; }
+.cm-video b { font-size: .78rem; }
+.cm-video p { font-size: .68rem; margin: .25rem 0 0; opacity: .88; }
+
+/* Linea de tiempo */
+.cm-tiempo { position: relative; margin: 1.5rem 0 2rem; padding-left: 1.6rem; }
+.cm-tiempo::before {
+  content: "";
+  position: absolute;
+  left: .45rem;
+  top: .3rem;
+  bottom: .3rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(#ffcf33, #d32f2f 40%, #6d0000);
+}
+.cm-hito { position: relative; margin-bottom: 1.1rem; }
+.cm-hito::before {
+  content: "";
+  position: absolute;
+  left: -1.42rem;
+  top: .3rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d32f2f;
+}
+.cm-hito small {
+  font-weight: 700;
+  color: #d32f2f;
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.cm-hito b { display: block; font-size: .82rem; }
+.cm-hito p { margin: .15rem 0 0; font-size: .72rem; opacity: .9; }
+
+/* Barras de comparacion */
+.cm-barras { margin: 1rem 0 1.6rem; }
+.cm-barra { display: grid; grid-template-columns: 7.5rem 1fr 3.2rem; align-items: center; gap: .6rem; margin: .45rem 0; font-size: .72rem; }
+.cm-barra .cm-pista { height: 16px; border-radius: 99px; background: var(--md-code-bg-color); overflow: hidden; }
+.cm-barra .cm-lleno { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff8a65, #d32f2f); }
+.cm-barra .cm-lleno.cm-bien { background: linear-gradient(90deg, #66bb6a, #2e7d32); }
+.cm-barra b { text-align: right; }
+
+/* Galeria */
+.cm-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: .7rem;
+  margin: 1rem 0 2rem;
+}
+.cm-galeria figure { margin: 0; }
+.cm-galeria img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform .25s ease;
+}
+.cm-galeria img:hover { transform: scale(1.03); }
+.cm-galeria figcaption { font-size: .66rem; text-align: center; margin-top: .3rem; opacity: .85; }
+
+/* Ficha del proyecto */
+.cm-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0 0 1.2rem;
+}
+.cm-ficha span {
+  font-size: .7rem;
+  padding: .35rem .75rem;
+  border-radius: 99px;
+  background: var(--md-code-bg-color);
+}
+.cm-ficha span b { color: #d32f2f; }
+
+@media screen and (max-width: 900px) {
+  .cm-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 600px) {
+  .cm-equipo { grid-template-columns: 1fr; }
+  .md-typeset .cm-hero h1 { font-size: 1.8rem; }
+  .cm-hero__texto { padding: 1.4rem; }
+}
