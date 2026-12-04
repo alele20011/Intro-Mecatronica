@@ -201,6 +201,7 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
 .ap .swatch button { width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; }
 .ap .swatch button.on { border-color:#f5f5f7; }
 .ap .btn.alt { background:#f5f5f7; color:#1d1d1f !important; margin-left:.6rem; }
+.ap .dl-sub { display:block; font-size:.8rem; color:#86868b; margin-top:1rem; }
 @media (max-width:760px) { .ap .swatch { margin-left:0; } .ap .btn.alt { margin-left:0; } }
 </style>
 
@@ -359,8 +360,9 @@ title: "Proyecto Final: Catapulta y Escaneo 3D"
 
 <section class="dark cta rv">
 <h2 class="big">Descarga los modelos.</h2>
-<p class="lead" style="margin:0 auto">Las seis piezas de la catapulta y las figuras del equipo en STL, en su resolución original.</p>
-<a class="btn" href="../../Archi/Catapulta.zip">Descargar Catapulta.zip</a><a class="btn alt" href="../../Archi/Figuras_equipo.zip">Descargar figuras del equipo</a>
+<p class="lead" style="margin:0 auto">Los archivos de SolidWorks para editar la catapulta, sus seis piezas en STL listas para imprimir y las figuras del equipo en su resolución original.</p>
+<a class="btn" href="../../Archi/Catapulta.zip">Descargar STL de la catapulta</a><a class="btn alt" href="../../Archi/Figuras_equipo.zip">Descargar figuras del equipo</a><a class="btn alt" href="../../Archi/Catapulta_SolidWorks.zip">Descargar archivos SolidWorks</a>
+<span class="dl-sub">El zip de SolidWorks trae el ensamble Catapulta.SLDASM y las seis piezas .SLDPRT. Descomprime todo en la misma carpeta para que el ensamble encuentre sus piezas.</span>
 </section>
 
 </div>
